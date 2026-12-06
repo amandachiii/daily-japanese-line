@@ -113,7 +113,7 @@ def _build_prompt(
 def generate_lessons_with_gemini(
     candidates: dict[str, list[NewsArticle]],
     api_key: str,
-    model_name: str = "gemini-2.5-flash",
+    model_name: str = "gemini-3.5-flash-lite",
     daily_count: int = 10,
 ) -> list[LessonItem]:
     """呼叫 Gemini API 產生結構化的每日 10 則初學者日文教材。"""

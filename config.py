@@ -36,16 +36,19 @@ RSS_FEEDS: dict[str, list[dict[str, str]]] = {
     "時事": [
         {"name": "NHK 主要ニュース", "url": "https://www3.nhk.or.jp/rss/news/cat0.xml"},
         {"name": "NHK 社会", "url": "https://www3.nhk.or.jp/rss/news/cat1.xml"},
-        {"name": "NHK 科学・文化", "url": "https://www3.nhk.or.jp/rss/news/cat3.xml"},
+        {"name": "Yahoo!ニュース 主要", "url": "https://news.yahoo.co.jp/rss/topics/top-picks.xml"},
     ],
     "動漫": [
-        {"name": "コミックナタリー", "url": "https://natalie.mu/comic/feed/news"},
         {"name": "アニメ！アニメ！", "url": "https://animeanime.jp/rss20/index.rdf"},
+        {
+            "name": "Google ニュース（アニメ）",
+            "url": "https://news.google.com/rss/search?q=%E3%82%A2%E3%83%8B%E3%83%A1+OR+%E6%BC%AB%E7%94%BB&hl=ja&gl=JP&ceid=JP:ja",
+        },
     ],
     "娛樂": [
-        {"name": "音楽ナタリー", "url": "https://natalie.mu/music/feed/news"},
-        {"name": "映画ナタリー", "url": "https://natalie.mu/eiga/feed/news"},
-        {"name": "ORICON NEWS", "url": "https://www.oricon.co.jp/rss/news/all/"},
+        {"name": "Yahoo!ニュース エンタメ", "url": "https://news.yahoo.co.jp/rss/topics/entertainment.xml"},
+        {"name": "Yahoo!ニュース 芸能", "url": "https://news.yahoo.co.jp/rss/categories/entertainment.xml"},
+        {"name": "NHK 文化・エンタメ", "url": "https://www3.nhk.or.jp/rss/news/cat2.xml"},
     ],
 }
 
@@ -77,7 +80,7 @@ class Settings:
             gemini_api_key=os.getenv("GEMINI_API_KEY", "").strip(),
             site_base_url=os.getenv("SITE_BASE_URL", "").strip().rstrip("/"),
             daily_count=int(os.getenv("DAILY_COUNT", "10")),
-            gemini_model=os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip(),
+            gemini_model=os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite").strip(),
             tts_voice=os.getenv("TTS_VOICE", "ja-JP-NanamiNeural").strip(),
             tts_rate=os.getenv("TTS_RATE", "-15%").strip(),
             keep_days=int(os.getenv("KEEP_DAYS", "7")),
