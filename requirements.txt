@@ -1,0 +1,9 @@
+# 核心依賴
+feedparser>=6.0.11
+google-genai>=1.0.0
+pydantic>=2.7.0
+requests>=2.32.0
+python-dotenv>=1.0.1
+
+# 免費日文語音合成 (Microsoft Edge Neural TTS)
+edge-tts>=7.0.0

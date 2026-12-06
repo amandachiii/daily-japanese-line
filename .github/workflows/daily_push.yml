@@ -1,0 +1,69 @@
+name: Daily Japanese LINE Push
+
+on:
+  schedule:
+    # 每天 UTC 00:00 = 台灣時間 早上 08:00 自動推播
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "僅測試產生教材與網頁，不發送 LINE 推播"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  daily-push:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install ffmpeg and Python dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          pip install -r requirements.txt
+
+      - name: Generate daily lessons, audio (.m4a), and study page
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SITE_BASE_URL: ${{ vars.SITE_BASE_URL || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
+          DAILY_COUNT: "10"
+          TTS_VOICE: "ja-JP-NanamiNeural"
+          TTS_RATE: "-15%"
+          KEEP_DAYS: "7"
+        run: |
+          python main.py --generate-only
+
+      - name: Commit & push audio + study pages to GitHub Pages (docs/)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/ data/history.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update daily Japanese practice ($(TZ='Asia/Taipei' date +%Y-%m-%d))"
+            git push
+          fi
+
+      - name: Wait for GitHub Pages audio & push to LINE
+        env:
+          LINE_CHANNEL_ACCESS_TOKEN: ${{ secrets.LINE_CHANNEL_ACCESS_TOKEN }}
+          LINE_USER_ID: ${{ secrets.LINE_USER_ID }}
+          SITE_BASE_URL: ${{ vars.SITE_BASE_URL || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
+          DRY_RUN: ${{ inputs.dry_run || false }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then
+            python main.py --send-only --dry-run
+          else
+            python main.py --send-only --wait-pages
+          fi

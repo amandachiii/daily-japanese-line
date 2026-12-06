@@ -1,0 +1,9 @@
+.env
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
+data/pending_push.json
+data/last_line_payload.json
+.pytest_cache/
