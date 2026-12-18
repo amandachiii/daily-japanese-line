@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>每日日文練習｜2026-12-18</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #0f766e;
+      --hira: #0369a1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 20px 14px 48px;
+    }
+    header {
+      background: linear-gradient(135deg, #0f766e, #2563eb);
+      color: #fff;
+      padding: 22px 20px;
+      border-radius: 18px;
+      margin-bottom: 16px;
+    }
+    header h1 { margin: 0 0 6px; font-size: 1.45rem; }
+    header p { margin: 0; opacity: 0.92; font-size: 0.94rem; }
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(248, 250, 252, 0.94);
+      backdrop-filter: blur(8px);
+      padding: 10px 4px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .btn {
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .btn.active {
+      background: #0f172a;
+      color: #fff;
+      border-color: #0f172a;
+    }
+    .speed-group { display: flex; gap: 4px; align-items: center; margin-left: auto; font-size: 0.85rem; color: var(--muted); }
+    .combined-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .combined-box h2 { margin: 0 0 10px; font-size: 1.05rem; }
+    .track-item { margin-bottom: 10px; }
+    .track-label { font-size: 0.9rem; font-weight: 600; margin-bottom: 4px; }
+    audio { width: 100%; height: 40px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      scroll-margin-top: 72px;
+    }
+    .card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .badge { padding: 3px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; }
+    .num { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+    .topic { font-size: 0.88rem; color: var(--muted); margin-bottom: 10px; }
+    .jp-kanji { font-size: 1.32rem; font-weight: 700; margin-bottom: 6px; }
+    .jp-hira { font-size: 1.08rem; color: var(--hira); margin-bottom: 4px; }
+    .jp-roma { font-size: 0.92rem; color: var(--muted); margin-bottom: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .zh-trans { font-size: 1rem; font-weight: 600; background: #f1f5f9; padding: 8px 12px; border-radius: 10px; margin-bottom: 12px; }
+    .audio-row { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    .loop-btn {
+      align-self: flex-start;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .loop-btn.on { background: #dcfce7; border-color: #16a34a; color: #166534; font-weight: 600; }
+    .vocab-box { border-top: 1px dashed var(--border); padding-top: 10px; margin-top: 8px; }
+    .vocab-title { font-size: 0.84rem; color: var(--muted); font-weight: 700; margin-bottom: 6px; }
+    .vocab-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+    .vocab-list li { font-size: 0.93rem; display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; }
+    .v-word { font-weight: 700; }
+    .v-hira { color: var(--hira); }
+    .v-roma { color: var(--muted); font-size: 0.85rem; }
+    .v-mean { color: #334155; }
+    .tip { margin-top: 10px; font-size: 0.88rem; background: #fefce8; border-left: 3px solid #eab308; padding: 8px 10px; border-radius: 6px; }
+    .card-foot { margin-top: 10px; text-align: right; }
+    .source-link { font-size: 0.84rem; color: #2563eb; text-decoration: none; }
+    .hide-roma .roma-text { display: none; }
+    .hide-hira .hira-text { display: none; }
+    footer { text-align: center; margin-top: 24px; font-size: 0.85rem; color: var(--muted); }
+    footer a { color: #2563eb; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>🇯🇵 每日日文練習｜2026-12-18</h1>
+      <p>初學者專屬・漢字＋平假名＋羅馬拼音＋慢速語音跟讀（共 10 則）</p>
+    </header>
+
+    <div class="toolbar">
+      <button class="btn" type="button" onclick="toggleClass('hide-roma', this)">🙈 隱藏羅馬拼音</button>
+      <button class="btn" type="button" onclick="toggleClass('hide-hira', this)">🙈 隱藏平假名</button>
+      <div class="speed-group">
+        <span>語速：</span>
+        <button class="btn" type="button" onclick="setSpeed(0.75, this)">0.75x</button>
+        <button class="btn active" type="button" onclick="setSpeed(1.0, this)">原速</button>
+        <button class="btn" type="button" onclick="setSpeed(1.15, this)">1.15x</button>
+      </div>
+    </div>
+
+    
+        <section class="combined-box">
+          <h2>🎧 連續朗讀版（通勤跟聽）</h2>
+          <div class="track-item">
+                  <div class="track-label">🎧 第 1～5 則語音朗讀</div>
+                  <audio id="combined-1" preload="none" controls src="../audio/2026-12-18/part1_1-5.m4a"></audio>
+                </div><div class="track-item">
+                  <div class="track-label">🎧 第 6～10 則語音朗讀</div>
+                  <audio id="combined-2" preload="none" controls src="../audio/2026-12-18/part2_6-10.m4a"></audio>
+                </div>
+        </section>
+
+    <main>
+      <article class="card" id="item-1">
+              <div class="card-head">
+                <span class="badge" style="color:#1D4ED8;background:#DBEAFE;">時事</span>
+                <span class="num">第 1 / 10 則</span>
+              </div>
+              <div class="topic">📌 熊本縣發生地震後，超商與超市等生活資訊受到關注。</div>
+              <div class="jp-kanji">地震のあとに生活の情報を伝えます。</div>
+              <div class="jp-hira hira-text">じしんの あとに せいかくの じほうを つたえます。</div>
+              <div class="jp-roma roma-text">Jishin no ato ni seikatsu no jouhou o tsutaemasu.</div>
+              <div class="zh-trans">💬 地震之後將傳達生活相關的資訊。</div>
+              
+            <div class="audio-row">
+              <audio id="audio-1" preload="none" controls src="../audio/2026-12-18/item_01.m4a"></audio>
+              <button class="loop-btn" type="button" onclick="toggleLoop(1, this)">🔁 單句循環：關</button>
+            </div>
+              <div class="vocab-box">
+                <div class="vocab-title">重點單字</div>
+                <ul class="vocab-list"><li>
+                  <span class="v-word">地震</span>
+                  <span class="v-hira hira-text">じしん</span>
+                  <span class="v-roma roma-text">(jishin)</span>
+                  <span class="v-mean">地震</span>
+                </li>
+<li>
+                  <span class="v-word">生活</span>
+                  <span class="v-hira hira-text">せいかつ</span>
+                  <span class="v-roma roma-text">(seikatsu)</span>
+                  <span class="v-mean">生活</span>
+                </li>
+<li>
+                  <span class="v-word">情報</span>
+                  <span class="v-hira hira-text">じょうほう</span>
+                  <span class="v-roma roma-text">(jouhou)</span>
+                  <span class="v-mean">資訊</span>
+                </li></ul>
+              </div>
+              <div class="tip">💡 <strong>初學小提示：</strong>「〜のあとで」表示在某事之後。名詞加上「を」表示受詞。</div>
+              <div class="card-foot"><a class="source-link" href="http://www3.nhk.or.jp/news/html/20260807/k10015198991000.html" target="_blank" rel="noopener noreferrer">📰 原新聞（NHK 社会）</a></div>
+            </article><article class="card" id="item-2">
+              <div class="card-head">
+                <span class="badge" style="color:#1D4ED8;background:#DBEAFE;">時事</span>
+                <span class="num">第 2 / 10 則</span>
+              </div>
+              <div class="topic">📌 熊本市的購物中心內，因地震爆炸受害者的家屬受訪。</div>
+              <div class="jp-kanji">大きな地震のあとで大切な家族を亡くしました。</div>
+              <div class="jp-hira hira-text">おおきな じしんの あとで たいせつな かぞくを なくしました。</div>
+              <div class="jp-roma roma-text">Ookina jishin no ato de taisetsu na kazoku o nakushimashita.</div>
+              <div class="zh-trans">💬 在大地震過後失去了摯愛的家人。</div>
+              
+            <div class="audio-row">
+              <audio id="audio-2" preload="none" controls src="../audio/2026-12-18/item_02.m4a"></audio>
+              <button class="loop-btn" type="button" onclick="toggleLoop(2, this)">🔁 單句循環：關</button>
+            </div>
+              <div class="vocab-box">
+                <div class="vocab-title">重點單字</div>
+                <ul class="vocab-list"><li>
+                  <span class="v-word">家族</span>
+                  <span class="v-hira hira-text">かぞく</span>
+                  <span class="v-roma roma-text">(kazoku)</span>
+                  <span class="v-mean">家人</span>
+                </li>
+<li>
+                  <span class="v-word">大切</span>
+                  <span class="v-hira hira-text">たいせつ</span>
+                  <span class="v-roma roma-text">(taisetsu)</span>
+                  <span class="v-mean">重要、珍貴</span>
+                </li>
+<li>
+                  <span class="v-word">亡くす</span>
+                  <span class="v-hira hira-text">なくす</span>
+                  <span class="v-roma roma-text">(nakusu)</span>
+                  <span class="v-mean">失去（親人等）</span>
+                </li></ul>
+              </div>
+              <div class="tip">💡 <strong>初學小提示：</strong>「大切な」是形容動詞的連體形，用來修飾名詞「家族」。</div>
+              <div class="card-foot"><a class="source-link" href="http://www3.nhk.or.jp/news/html/20260807/k10015199501000.html" target="_blank" rel="noopener noreferrer">📰 原新聞（NHK 社会）</a></div>
+            </article><article class="card" id="item-3">
+              <div class="card-head">
+                <span class="badge" style="color:#1D4ED8;background:#DBEAFE;">時事</span>
+                <span class="num">第 3 / 10 則</span>
+              </div>
+              <div class="topic">📌 北海道江別市強盜致死事件，當時十八歲的被告被判無期徒刑。</div>
+              <div class="jp-kanji">裁判所は被告に無期懲役の判決を言い渡しました。</div>
+              <div class="jp-hira hira-text">さいばんしょは ひこくに むきちょうえきの はんけつを いいわたしました。</div>
+              <div class="jp-roma roma-text">Saibansho wa hikoku ni muki choueki no hanketsu o iiwatashimashita.</div>
+              <div class="zh-trans">💬 法院對被告宣告了無期徒刑的判決。</div>
+              
+            <div class="audio-row">
+              <audio id="audio-3" preload="none" controls src="../audio/2026-12-18/item_03.m4a"></audio>
+              <button class="loop-btn" type="button" onclick="toggleLoop(3, this)">🔁 單句循環：關</button>
+            </div>
+              <div class="vocab-box">
+                <div class="vocab-title">重點單字</div>
+                <ul class="vocab-list"><li>
+                  <span class="v-word">裁判所</span>
+                  <span class="v-hira hira-text">さいばんしょ</span>
+                  <span class="v-roma roma-text">(saibansho)</span>
+                  <span class="v-mean">法院</span>
+                </li>
+<li>
+                  <span class="v-word">被告</span>
+                  <span class="v-hira hira-text">ひこく</span>
+                  <span class="v-roma roma-text">(hikoku)</span>
+                  <span class="v-mean">被告</span>
+                </li>
+<li>
+                  <span class="v-word">判決</span>
+                  <span class="v-hira hira-text">はんけつ</span>
+                  <span class="v-roma roma-text">(hanketsu)</span>
+                  <span class="v-mean">判決</span>
+                </li></ul>
+              </div>
+              <div class="tip">💡 <strong>初學小提示：</strong>「〜は」表示主題，「に」表示對象。句尾是禮貌體過去式。</div>
+              <div class="card-foot"><a class="source-link" href="http://www3.nhk.or.jp/news/html/20260807/k10015199131000.html" target="_blank" rel="noopener noreferrer">📰 原新聞（NHK 社会）</a></div>
+            </article><article class="card" id="item-4">
+              <div class="card-head">
+                <span class="badge" style="color:#7C3AED;background:#EDE9FE;">動漫</span>
+                <span class="num">第 4 / 10 則</span>
+              </div>
+              <div class="topic">📌 日本しまむら將推出雙星仙子奇奇與拉拉生日紀念的全新周邊商品。</div>
+              <div class="jp-kanji">来月から新しいシリーズのグッズが販売されます。</div>
+              <div class="jp-hira hira-text">らいげつから あたらしい しりーずの ぐっずが はんばいされます。</div>
+              <div class="jp-roma roma-text">Raigetsu kara atarashii shiriizu no guzzu ga hanbai saremasu.</div>
+              <div class="zh-trans">💬 從下個月開始將販售全新系列的周邊商品。</div>
+              
+            <div class="audio-row">
+              <audio id="audio-4" preload="none" controls src="../audio/2026-12-18/item_04.m4a"></audio>
+              <button class="loop-btn" type="button" onclick="toggleLoop(4, this)">🔁 單句循環：關</button>
+            </div>
+              <div class="vocab-box">
+                <div class="vocab-title">重點單字</div>
+                <ul class="vocab-list"><li>
+                  <span class="v-word">来月</span>
+                  <span class="v-hira hira-text">らいげつ</span>
+                  <span class="v-roma roma-text">(raigetsu)</span>
+                  <span class="v-mean">下個月</span>
+                </li>
+<li>
+                  <span class="v-word">新しい</span>
+                  <span class="v-hira hira-text">あたらしい</span>
+                  <span class="v-roma roma-text">(atarashii)</span>
+                  <span class="v-mean">新的</span>
+                </li>
+<li>
+                  <span class="v-word">販売</span>
+                  <span class="v-hira hira-text">はんばい</span>
+                  <span class="v-roma roma-text">(hanbai)</span>
+                  <span class="v-mean">販售</span>
+                </li></ul>
+              </div>
+              <div class="tip">💡 <strong>初學小提示：</strong>「〜から」表示從何時開始。「が」表示主詞，用於被動句或自動詞句。</div>
+              <div class="card-foot"><a class="source-link" href="https://animeanime.jp/article/2026/12/18/105714.html" target="_blank" rel="noopener noreferrer">📰 原新聞（アニメ！アニメ！）</a></div>
+            </article><article class="card" id="item-5">
+              <div class="card-head">
+                <span class="badge" style="color:#7C3AED;background:#EDE9FE;">動漫</span>
+                <span class="num">第 5 / 10 則</span>
+              </div>
+              <div class="topic">📌 人氣手遊刀劍亂舞將與 Fit Boxing 系列合作推出全新版本。</div>
+              <div class="jp-kanji">人気のゲームから新しいソフトが登場します。</div>
+              <div class="jp-hira hira-text">にんきの げーむから あたらしい そふとが とうじょうします。</div>
+              <div class="jp-roma roma-text">Ninki no geemu kara atarashii sofuto ga toujou shimasu.</div>
+              <div class="zh-trans">💬 人氣遊戲將推出全新的軟體作品。</div>
+              
+            <div class="audio-row">
+              <audio id="audio-5" preload="none" controls src="../audio/2026-12-18/item_05.m4a"></audio>
+              <button class="loop-btn" type="button" onclick="toggleLoop(5, this)">🔁 單句循環：關</button>
+            </div>
+              <div class="vocab-box">
+                <div class="vocab-title">重點單字</div>
+                <ul class="vocab-list"><li>
+                  <span class="v-word">人気</span>
+                  <span class="v-hira hira-text">にんき</span>
+                  <span class="v-roma roma-text">(ninki)</span>
+                  <span class="v-mean">人氣</span>
+                </li>
+<li>
+                  <span class="v-word">登場</span>
+                  <span class="v-hira hira-text">とうじょう</span>
+                  <span class="v-roma roma-text">(toujou)</span>
+                  <span class="v-mean">登場、上市</span>
+                </li>
+<li>
+                  <span class="v-word">新しい</span>
+                  <span class="v-hira hira-text">あたらしい</span>
+                  <span class="v-roma roma-text">(atarashii)</span>
+                  <span class="v-mean">新的</span>
+                </li></ul>
+              </div>
+              <div class="tip">💡 <strong>初學小提示：</strong>「から」表示來源，「登場します」表示登場或上市。</div>
+              <div class="card-foot"><a class="source-link" href="https://animeanime.jp/article/2026/12/17/105711.html" target="_blank" rel="noopener noreferrer">📰 原新聞（アニメ！アニメ！）</a></div>
+            </article><article class="card" id="item-6">
+              <div class="card-head">
+                <span class="badge" style="color:#7C3AED;background:#EDE9FE;">動漫</span>
+                <span class="num">第 6 / 10 則</span>
+              </div>
+              <div class="topic">📌 KADOKAWA 人氣輕小說大型展覽「輕小說展2027」將在澀谷舉辦。</div>
+              <div class="jp-kanji">東京の渋谷で大きなイベントが開催されます。</div>
+              <div class="jp-hira hira-text">とうきょうの しぶやで おおきな いべんとが かいさいされます。</div>
+              <div class="jp-roma roma-text">Tokyo no shibuya de ookina ibento ga kaisai saremasu.</div>
+              <div class="zh-trans">💬 大型活動將在東京的澀谷舉辦。</div>
+              
+            <div class="audio-row">
+              <audio id="audio-6" preload="none" controls src="../audio/2026-12-18/item_06.m4a"></audio>
+              <button class="loop-btn" type="button" onclick="toggleLoop(6, this)">🔁 單句循環：關</button>
+            </div>
+              <div class="vocab-box">
+                <div class="vocab-title">重點單字</div>
+                <ul class="vocab-list"><li>
+                  <span class="v-word">東京</span>
+                  <span class="v-hira hira-text">とうきょう</span>
+                  <span class="v-roma roma-text">(toukyou)</span>
+                  <span class="v-mean">東京</span>
+                </li>
+<li>
+                  <span class="v-word">渋谷</span>
+                  <span class="v-hira hira-text">しぶや</span>
+                  <span class="v-roma roma-text">(shibuya)</span>
+                  <span class="v-mean">澀谷</span>
+                </li>
+<li>
+                  <span class="v-word">開催</span>
+                  <span class="v-hira hira-text">かいさい</span>
+                  <span class="v-roma roma-text">(kaisai)</span>
+                  <span class="v-mean">舉辦</span>
+                </li></ul>
+              </div>
+              <div class="tip">💡 <strong>初學小提示：</strong>「で」用來表示動作發生的場所（在澀谷舉辦）。</div>
+              <div class="card-foot"><a class="source-link" href="https://animeanime.jp/article/2026/12/17/105710.html" target="_blank" rel="noopener noreferrer">📰 原新聞（アニメ！アニメ！）</a></div>
+            </article><article class="card" id="item-7">
+              <div class="card-head">
+                <span class="badge" style="color:#7C3AED;background:#EDE9FE;">動漫</span>
+                <span class="num">第 7 / 10 則</span>
+              </div>
+              <div class="topic">📌 人氣漫畫「星旅少年」宣佈將於 2027 年改編為電視動畫播出。</div>
+              <div class="jp-kanji">人気のマンガはテレビのアニメになります。</div>
+              <div class="jp-hira hira-text">にんきの まんがは てれびの あにめになります。</div>
+              <div class="jp-roma roma-text">Ninki no manga wa terebi no anime ni narimasu.</div>
+              <div class="zh-trans">💬 人氣漫畫將成為電視動畫。</div>
+              
+            <div class="audio-row">
+              <audio id="audio-7" preload="none" controls src="../audio/2026-12-18/item_07.m4a"></audio>
+              <button class="loop-btn" type="button" onclick="toggleLoop(7, this)">🔁 單句循環：關</button>
+            </div>
+              <div class="vocab-box">
+                <div class="vocab-title">重點單字</div>
+                <ul class="vocab-list"><li>
+                  <span class="v-word">人気</span>
+                  <span class="v-hira hira-text">にんき</span>
+                  <span class="v-roma roma-text">(ninki)</span>
+                  <span class="v-mean">人氣</span>
+                </li>
+<li>
+                  <span class="v-word">漫画</span>
+                  <span class="v-hira hira-text">まんが</span>
+                  <span class="v-roma roma-text">(manga)</span>
+                  <span class="v-mean">漫畫</span>
+                </li>
+<li>
+                  <span class="v-word">テレビ</span>
+                  <span class="v-hira hira-text">てれび</span>
+                  <span class="v-roma roma-text">(terebi)</span>
+                  <span class="v-mean">電視</span>
+                </li></ul>
+              </div>
+              <div class="tip">💡 <strong>初學小提示：</strong>「〜になります」表示變化或成為某種狀態。</div>
+              <div class="card-foot"><a class="source-link" href="https://animeanime.jp/article/2026/12/17/105706.html" target="_blank" rel="noopener noreferrer">📰 原新聞（アニメ！アニメ！）</a></div>
+            </article><article class="card" id="item-8">
+              <div class="card-head">
+                <span class="badge" style="color:#DB2777;background:#FCE7F3;">娛樂</span>
+                <span class="num">第 8 / 10 則</span>
+              </div>
+              <div class="topic">📌 町田樹將擔任主持人的溜冰秀特別談話秀預定在東京舉辦。</div>
+              <div class="jp-kanji">来月に東京のホテルでイベントが開かれます。</div>
+              <div class="jp-hira hira-text">らいげつに とうきょうの ほてるで いべんとが ひらかれます。</div>
+              <div class="jp-roma roma-text">Raigetsu ni toukyou no hoteru de ibento ga hirakaremasu.</div>
+              <div class="zh-trans">💬 活動預定於下個月在東京的飯店舉辦。</div>
+              
+            <div class="audio-row">
+              <audio id="audio-8" preload="none" controls src="../audio/2026-12-18/item_08.m4a"></audio>
+              <button class="loop-btn" type="button" onclick="toggleLoop(8, this)">🔁 單句循環：關</button>
+            </div>
+              <div class="vocab-box">
+                <div class="vocab-title">重點單字</div>
+                <ul class="vocab-list"><li>
+                  <span class="v-word">来月</span>
+                  <span class="v-hira hira-text">らいげつ</span>
+                  <span class="v-roma roma-text">(raigetsu)</span>
+                  <span class="v-mean">下個月</span>
+                </li>
+<li>
+                  <span class="v-word">東京</span>
+                  <span class="v-hira hira-text">とうきょう</span>
+                  <span class="v-roma roma-text">(toukyou)</span>
+                  <span class="v-mean">東京</span>
+                </li>
+<li>
+                  <span class="v-word">開く</span>
+                  <span class="v-hira hira-text">ひらく</span>
+                  <span class="v-roma roma-text">(hiraku)</span>
+                  <span class="v-mean">舉辦、開辦</span>
+                </li></ul>
+              </div>
+              <div class="tip">💡 <strong>初學小提示：</strong>「に」用來標示時間點（下個月）。</div>
+              <div class="card-foot"><a class="source-link" href="https://news.yahoo.co.jp/articles/664c7095114a7b28aa8dad50f209724eb8220b8d" target="_blank" rel="noopener noreferrer">📰 原新聞（Yahoo!ニュース 芸能）</a></div>
+            </article><article class="card" id="item-9">
+              <div class="card-head">
+                <span class="badge" style="color:#DB2777;background:#FCE7F3;">娛樂</span>
+                <span class="num">第 9 / 10 則</span>
+              </div>
+              <div class="topic">📌 韓國演員朴敘俊迎接 38 歲生日，在社群網站上發表了感謝訊息。</div>
+              <div class="jp-kanji">有名な俳優が自分の誕生日に感謝のメッセージを送りました。</div>
+              <div class="jp-hira hira-text">ゆうめいな はいゆうが じぶんの たんじょうびに かんしゃの めっせーじを おくりました。</div>
+              <div class="jp-roma roma-text">Yuumei na haiyuu ga jibun no tanjoubi ni kansha no messeeji o okurimashita.</div>
+              <div class="zh-trans">💬 著名的演員在自己的生日送上了感謝的訊息。</div>
+              
+            <div class="audio-row">
+              <audio id="audio-9" preload="none" controls src="../audio/2026-12-18/item_09.m4a"></audio>
+              <button class="loop-btn" type="button" onclick="toggleLoop(9, this)">🔁 單句循環：關</button>
+            </div>
+              <div class="vocab-box">
+                <div class="vocab-title">重點單字</div>
+                <ul class="vocab-list"><li>
+                  <span class="v-word">有名</span>
+                  <span class="v-hira hira-text">ゆうめい</span>
+                  <span class="v-roma roma-text">(yuumei)</span>
+                  <span class="v-mean">有名</span>
+                </li>
+<li>
+                  <span class="v-word">俳優</span>
+                  <span class="v-hira hira-text">はいゆう</span>
+                  <span class="v-roma roma-text">(haiyuu)</span>
+                  <span class="v-mean">演員</span>
+                </li>
+<li>
+                  <span class="v-word">誕生日</span>
+                  <span class="v-hira hira-text">たんじょうび</span>
+                  <span class="v-roma roma-text">(tanjoubi)</span>
+                  <span class="v-mean">生日</span>
+                </li></ul>
+              </div>
+              <div class="tip">💡 <strong>初學小提示：</strong>「が」標示主詞，「に」標示時間點或對象。</div>
+              <div class="card-foot"><a class="source-link" href="https://news.yahoo.co.jp/articles/be570fa97f4ab1300dc35141e6b5f8fb60139a3d" target="_blank" rel="noopener noreferrer">📰 原新聞（Yahoo!ニュース 芸能）</a></div>
+            </article><article class="card" id="item-10">
+              <div class="card-head">
+                <span class="badge" style="color:#DB2777;background:#FCE7F3;">娛樂</span>
+                <span class="num">第 10 / 10 則</span>
+              </div>
+              <div class="topic">📌 福山雅治與 MISIA 在紅白歌合戰中同台演出引起網友熱烈討論。</div>
+              <div class="jp-kanji">有名な歌手たちが日本の大きな歌の番組に出ます。</div>
+              <div class="jp-hira hira-text">ゆうめいな かしゅたちが にほんの おおきな うたの ばんぐみに でます。</div>
+              <div class="jp-roma roma-text">Yuumei na kashutachi ga nihon no ookina uta no bangumi ni demasu.</div>
+              <div class="zh-trans">💬 著名的歌手們將參加日本大型的音樂節目。</div>
+              
+            <div class="audio-row">
+              <audio id="audio-10" preload="none" controls src="../audio/2026-12-18/item_10.m4a"></audio>
+              <button class="loop-btn" type="button" onclick="toggleLoop(10, this)">🔁 單句循環：關</button>
+            </div>
+              <div class="vocab-box">
+                <div class="vocab-title">重點單字</div>
+                <ul class="vocab-list"><li>
+                  <span class="v-word">有名</span>
+                  <span class="v-hira hira-text">ゆうめい</span>
+                  <span class="v-roma roma-text">(yuumei)</span>
+                  <span class="v-mean">有名</span>
+                </li>
+<li>
+                  <span class="v-word">歌手</span>
+                  <span class="v-hira hira-text">かしゅ</span>
+                  <span class="v-roma roma-text">(kashu)</span>
+                  <span class="v-mean">歌手</span>
+                </li>
+<li>
+                  <span class="v-word">番組</span>
+                  <span class="v-hira hira-text">ばんぐみ</span>
+                  <span class="v-roma roma-text">(bangumi)</span>
+                  <span class="v-mean">節目</span>
+                </li></ul>
+              </div>
+              <div class="tip">💡 <strong>初學小提示：</strong>「〜たち」表示複數（歌手們）。「に」表示加入或參加的目標。</div>
+              <div class="card-foot"><a class="source-link" href="https://news.yahoo.co.jp/articles/8de434ebacf403ccaf68f677eaf5fbb2edec29bb?source=rss" target="_blank" rel="noopener noreferrer">📰 原新聞（Yahoo!ニュース 芸能）</a></div>
+            </article>
+    </main>
+
+    <footer>
+      <a href="../index.html">← 查看最近幾天的練習紀錄</a>
+    </footer>
+  </div>
+
+  <script>
+    function toggleClass(cls, btn) {
+      document.body.classList.toggle(cls);
+      btn.classList.toggle('active');
+    }
+    function setSpeed(rate, btn) {
+      document.querySelectorAll('audio').forEach(a => { a.playbackRate = rate; });
+      document.querySelectorAll('.speed-group .btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+    function toggleLoop(idx, btn) {
+      const audio = document.getElementById('audio-' + idx);
+      if (!audio) return;
+      audio.loop = !audio.loop;
+      btn.classList.toggle('on', audio.loop);
+      btn.textContent = audio.loop ? '🔁 單句循環：開' : '🔁 單句循環：關';
+    }
+    // 播放新音檔時自動暫停其他音檔
+    document.querySelectorAll('audio').forEach(player => {
+      player.addEventListener('play', () => {
+        document.querySelectorAll('audio').forEach(other => {
+          if (other !== player) other.pause();
+        });
+      });
+    });
+  </script>
+</body>
+</html>
